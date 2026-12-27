@@ -153,15 +153,6 @@ Set these in your shell or in a `.env` file:
 export WANDB_API_KEY=your_key_here
 export HF_TOKEN=your_token_here
 ```
-
-## Key design decisions
-
-**Why Phi-3-mini?** At 3.8B parameters it fits comfortably in 8 GB VRAM under 4-bit quantization, leaving headroom for the LoRA adapter and optimizer states. Larger models (7B+) require either more VRAM or aggressive offloading that slows training significantly.
-
-**Why local Ollama for data generation and red-teaming?** Keeps the entire pipeline offline and free. No OpenAI or Anthropic API costs.
-
-**Why keyword-based refusal classification in `baseline_eval.py`?** Speed. The LLM-based classifier in the red-team agent is more accurate but adds latency per call. Baseline eval runs over the full test set, so the lightweight classifier is a practical trade-off. You can swap in the LLM classifier for higher-fidelity results if needed.
-
 ## License
 
 MIT
